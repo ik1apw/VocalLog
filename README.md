@@ -1,88 +1,153 @@
-# VocalLog MDB  @IK1APW
+# VocalLog_CAT @IK1APW
 
-**Accessible Ham Radio Station Log with Built-in Speech Synthesis (IT / EN)**  
-**Log di Stazione Radioamatoriale Accessibile con Sintesi Vocale Integrata (IT / EN)**
+**Log di Stazione Radioamatoriale Accessibile (con Sintesi Vocale, Controllo CAT OmniRig e Alto Contrasto)**  
+*Accessible Ham Radio Station Log (with Built-in Speech Synthesis, OmniRig CAT Control \& High Contrast)*
 
-[English](#-english) | [Italiano](#-italiano)
 
----
 
-## 🇬🇧 English
 
-**VocalLog MDB** is a lightweight, keyboard-driven amateur radio logging software for Windows designed specifically for blind and visually impaired operators (OM/YL), as well as anyone looking for a fast, voice-assisted station log.
-
-It works natively with Microsoft Access (`.mdb` / `.accdb`) databases—allowing you to create a brand-new empty log from scratch or open existing logs without altering their table structure—and features built-in Windows SAPI5 speech synthesis so it works out-of-the-box even without an external screen reader.
-
-### ✨ Key Features
-* **Bilingual Interface & Auto-Voice Switch (IT / EN):** Automatically detects your Windows language on first launch and switches both the UI and the SAPI5 speech voice between Italian and English on the fly (`F4`).
-* **100% Keyboard Accessible:** Full navigation via `Tab`, `Shift+Tab`, arrow keys, and standard `Alt` menus.
-* **Character-by-Character Spelling (`Ctrl + Left/Right`):** Inside any text field, spells out characters, uppercase letters, numbers, and punctuation one by one—ideal for verifying callsigns and frequencies.
-* **Real-Time Duplicate Check & Voice Summary:** Automatically checks your log as soon as you leave the callsign field and announces whether it's a new callsign or how many times you've worked them before (with last QSO date, frequency, and mode).
-* **QRZ.com XML Lookup (`F5`):** Fetches operator name and QTH directly from QRZ.com, fills in the fields, and reads them aloud.
-* **Search, Edit & Delete (`F1`):** Browse recent QSOs or search by callsign, QTH, or award/notes. Press `Enter` on any result to edit fields or `Delete` to remove erroneous entries.
-* **Awards & Contest Support (`Ctrl + E` / `Ctrl + I`):** Filter QSOs by award/notes and export to **ADIF (`.adi`)** or **Cabrillo (`.cbr`)**. Import from ADIF or merge another `.mdb` log with automatic duplicate skipping.
-* **Automatic Backups:** Creates a timestamped backup copy in the `Backup_Log` subfolder every time you open a database.
-
-### ⌨️ Keyboard Shortcuts
-| Shortcut | Action |
-| :--- | :--- |
-| `Ctrl + N` | Create a new empty Access log database (`.mdb`) |
-| `Ctrl + O` | Open an existing Access database (`.mdb` / `.accdb`) |
-| `F2` | Switch to **New QSO** tab |
-| `F5` | Lookup current callsign on **QRZ.com** (Name & QTH) |
-| `Ctrl + T` | Update UTC (GMT) date and time to current clock |
-| `Ctrl + S` | Save QSO (or save changes in Edit window) |
-| `F3` | Open **Quick Callsign Check** dialog |
-| `F1` | Switch to **Search & Edit** tab (`Enter` to edit, `Del` to delete) |
-| `Ctrl + E` / `Ctrl + I` | Switch to **Import & Export** tab (ADIF / Cabrillo) |
-| `F4` | Switch to **Language, Voice & QRZ** settings |
-| `Ctrl + M` | Mute / Unmute built-in speech synthesis |
-| `Ctrl + Left / Right` | Spell text character by character inside any input box |
-| `ESC` | Immediately stop ongoing speech (or close modal dialogs) |
-
-### 🚀 Getting Started (Executable)
-1. Download `VocalLog_MDB.exe` from the [Releases](../../releases) page.
-2. Run `VocalLog_MDB.exe` (portable—can also run directly from a USB flash drive).
-3. Press **`Ctrl + N`** to create a new empty `.mdb` log, or **`Ctrl + O`** to open an existing one.
-4. *(Optional)* If Windows reports a missing Access ODBC driver on a PC without Microsoft Office, install the free **Microsoft Access Database Engine Redistributable (64-bit)**.
 
 ## 🇮🇹 Italiano
 
-**VocalLog MDB** è un programma leggero e interamente navigabile da tastiera per la gestione del log di stazione radioamatoriale su Windows, progettato per operatori non vedenti e ipovedenti (OM/YL) e per chiunque desideri un log rapido con supporto vocale integrato.
-
-Lavora nativamente sui database Microsoft Access (`.mdb` / `.accdb`) — permettendo sia di creare da zero un nuovo log vuoto sia di aprire log esistenti senza alterarne la struttura — e integra la sintesi vocale SAPI5 di Windows per funzionare subito anche senza uno screen reader esterno.
+**VocalLog MDB** è un log di stazione radioamatoriale progettato specificamente per garantire la massima accessibilità agli operatori non vedenti e ipovedenti, mantenendo la piena compatibilità con il formato database Microsoft Access (`.mdb`).
 
 ### ✨ Caratteristiche Principali
-* **Interfaccia Bilingue e Cambio Voce Automatico (IT / EN):** Rileva automaticamente la lingua di Windows al primo avvio e permette di passare istantaneamente dall'Italiano all'Inglese (`F4`), aggiornando anche la voce di sintesi.
-* **100% Accessibile da Tastiera:** Navigazione completa tramite `Tab`, `Shift+Tab`, frecce direzionali e barra dei menu classica (`Alt`).
-* **Lettura Carattere per Carattere (`Ctrl + Freccia Sinistra/Destra`):** All'interno di qualsiasi casella di testo legge una lettera o un simbolo alla volta (segnalando maiuscole, numeri e punteggiatura), ideale per controllare nominativi e frequenze.
-* **Controllo Duplicati in Tempo Reale:** Appena esci dal campo Nominativo verifica automaticamente nello storico se è un nuovo nominativo o quante volte lo hai già collegato (indicando data, frequenza e modo dell'ultimo QSO).
-* **Ricerca su QRZ.com (`F5`):** Recupera automaticamente Nome operatore e QTH da QRZ.com, compila i campi e li legge ad alta voce.
-* **Ricerca, Modifica ed Eliminazione (`F1`):** Consulta gli ultimi QSO o cerca per nominativo, QTH o diploma/note. Premi `Invio` su un risultato per modificarlo oppure `Canc` per eliminarlo.
-* **Gestione Diplomi e Contest (`Ctrl + E` / `Ctrl + I`):** Filtra i QSO per nome del diploma/note ed esporta in formato **ADIF (`.adi`)** o **Cabrillo (`.cbr`)**. Importa file ADIF o unisce altri database `.mdb` evitando automaticamente i doppioni.
-* **Backup Automatico:** Ad ogni apertura crea una copia di sicurezza datata nella sottocartella `Backup_Log`.
+
+* **Interfaccia Bilingue (Italiano / Inglese):** Cambio lingua immediato dalla scheda Impostazioni (`F4`) con selezione automatica della voce di sintesi corrispondente.
+* **Sintesi Vocale Integrata (Windows SAPI):**
+
+  * Lettura vocale completa di schede, pulsanti, campi, messaggi di stato e risultati di ricerca.
+  * **Navigazione carattere per carattere:** Premi `Ctrl + Freccia Sinistra` o `Ctrl + Freccia Destra` all'interno di qualsiasi casella di testo per ascoltare ogni singolo carattere (con indicazione di lettere maiuscole e simboli).
+  * Regolazione rapida della voce, della velocità di lettura e attivazione/disattivazione immediata (`Ctrl + M`) o arresto lettura (`ESC`).
+* **Accessibilità Visiva per Ipovisione:**
+
+  * **4 Temi ad Alto Contrasto** selezionabili al volo con `Ctrl + B`: Chiaro Standard (Nero su Bianco), Scuro/Notturno (Bianco su Nero), Giallo su Nero, Verde su Nero.
+  * **Dimensione Caratteri Scalabile** (`11pt`, `14pt`, `17pt`, `20pt`) modificabile con `Ctrl + +` e `Ctrl + -`, con ridimensionamento automatico della finestra e scorrimento automatico (`auto-scroll`) sul campo attivo.
+* **Controllo Radio CAT (OmniRig):**
+
+  * Lettura automatica di **Frequenza** e **Modo** direttamente dal ricetrasmettitore tramite **OmniRig** (`Rig 1` o `Rig 2`) all'apertura di un nuovo QSO o premendo `F6`.
+* **Ricerca Automatica su QRZ.com:**
+
+  * Inserisci il nominativo e premi `F5` per scaricare e ascoltare automaticamente **Nome** e **QTH** dell'operatore tramite le API XML di QRZ.com.
+* **Controllo Duplicati in Tempo Reale \& Controllo Rapido (`F3`):**
+
+  * Avviso vocale automatico se il nominativo è nuovo oppure se è già stato collegato in passato (con numero di QSO, data, frequenza e modo dell'ultimo contatto).
+* **Gestione Completa Database Access (`.mdb`):**
+
+  * Creazione di un nuovo database `.mdb` vuoto (`Ctrl + N`) o apertura di un log esistente (`Ctrl + O`) con **backup automatico** ad ogni apertura nella cartella `Backup\\\\\\\\\\\\\\\_Log`.
+  * Ricerca per nominativo, QTH o note/diploma (`F1`), modifica ed eliminazione dei QSO.
+* **Importazione ed Esportazione (Diplomi e Contest):**
+
+  * Esportazione in **ADIF 3.1.4 (`.adi`)** e **Cabrillo 3.0 (`.cbr`)**, con possibilità di filtrare i collegamenti per diploma o parole chiave nelle note.
+  * Importazione da file **ADIF (`.adi`)** o unione da un altro database **Access (`.mdb`)** con controllo anti-duplicati.
+
+
 
 ### ⌨️ Scorciatoie da Tastiera
-| Tasto / Combinazione | Funzione |
-| :--- | :--- |
-| `Ctrl + N` | Crea un nuovo database log vuoto (`.mdb`) |
-| `Ctrl + O` | Apri un database Access esistente (`.mdb` / `.accdb`) |
-| `F2` | Vai alla scheda **Nuovo QSO** |
-| `F5` | Cerca il nominativo su **QRZ.com** (Nome e QTH) |
-| `Ctrl + T` | Aggiorna data e ora UTC (GMT) all'istante |
-| `Ctrl + S` | Salva il QSO (o le modifiche nella finestra di modifica) |
-| `F3` | Apri il **Controllo Rapido Nominativo** |
-| `F1` | Vai alla scheda **Cerca e Modifica** (`Invio` modifica, `Canc` elimina) |
-| `Ctrl + E` / `Ctrl + I` | Vai alla scheda **Importa ed Esporta** (ADIF / Cabrillo) |
-| `F4` | Vai alle impostazioni **Lingua, Voce e QRZ.com** |
-| `Ctrl + M` | Attiva / Disattiva (Muto) la sintesi vocale integrata |
-| `Ctrl + Freccia Sx / Dx` | Legge il testo lettera per lettera dentro qualsiasi casella |
-| `ESC` | Ferma immediatamente la voce mentre parla (o chiude le finestre) |
 
-### 🚀 Avvio Rapido (Eseguibile)
-1. Scarica `VocalLog_MDB.exe` dalla sezione [Releases](../../releases).
-2. Avvia `VocalLog_MDB.exe` (portabile, utilizzabile anche da chiavetta USB).
-3. Premi **`Ctrl + N`** per creare un nuovo log `.mdb` vuoto, oppure **`Ctrl + O`** per aprirne uno esistente.
-4. *(Opzionale)* Se su un PC senza Microsoft Office compare un errore sui driver Access, installa il pacchetto gratuito **Microsoft Access Database Engine Redistributable (64-bit)**.
+|Tasto / Combinazione|Funzione|
+|-|-|
+|**`F1`**|Vai alla scheda *Cerca e Modifica*|
+|**`F2`**|Vai alla scheda *Nuovo QSO* (aggiorna ora GMT e legge radio CAT)|
+|**`F3`**|Apre il *Controllo Rapido Nominativo*|
+|**`F4`**|Vai alla scheda *Impostazioni* (Lingua, Voce, CAT, Alto Contrasto, QRZ)|
+|**`F5`**|Cerca Nome e QTH del nominativo corrente su *QRZ.com*|
+|**`F6`**|Legge Frequenza e Modo dalla radio tramite *OmniRig*|
+|**`Ctrl + S`**|Salva il QSO corrente (o salva le modifiche nella finestra di editing)|
+|**`Ctrl + T`**|Aggiorna data e ora GMT attuali e rilegge il CAT|
+|**`Ctrl + O`**|Apri un file database Access (`.mdb` / `.accdb`)|
+|**`Ctrl + N`**|Crea un nuovo database Access (`.mdb`) vuoto|
+|**`Ctrl + I` / `Ctrl + E`**|Vai alla scheda *Importa ed Esporta*|
+|**`Ctrl + M`**|Attiva / Disattiva la sintesi vocale|
+|**`Ctrl + B`**|Cambia ciclicamente il tema ad alto contrasto|
+|**`Ctrl + +` / `Ctrl + -`**|Aumenta / Riduci la dimensione dei caratteri|
+|**`Ctrl + ←` / `Ctrl + →`**|Sposta il cursore di un carattere pronunciandolo vocalmente|
+|**`ESC`**|Interrompe immediatamente la lettura vocale (o chiude le finestre di dialogo)|
 
-**73 & Good DX!**
+
+
+
+
+### 🛠️ Requisiti e Installazione (da sorgente Python)
+
+1. **Sistema Operativo:** Windows 10 / 11.
+2. **Driver Database:** [Microsoft Access Database Engine](https://www.microsoft.com/en-us/download/details.aspx?id=54920) (assicurarsi che l'architettura 32-bit o 64-bit coincida con quella di Python installato).
+3. **Controllo CAT (opzionale):** [OmniRig](http://www.dxatlas.com/omnirig/) installato e configurato.
+
+
+
+
+
+## 🇬🇧 English
+
+\*\*VocalLog MDB\*\* is an accessible ham radio station logging software specifically designed for blind and visually impaired amateur radio operators, maintaining full native compatibility with Microsoft Access (`.mdb`) log databases.
+
+
+
+### ✨ Key Features
+
+\* \*\*Bilingual Interface (English / Italian):\*\* Instant language switching from the Settings tab (`F4`) with automatic matching of the Windows SAPI speech voice.
+\* \*\*Built-in Speech Synthesis (Windows SAPI):\*\*
+
+\* Full spoken feedback for tabs, buttons, input fields, status messages, and search results.
+\* \*\*Character-by-character navigation:\*\* Press `Ctrl + Left Arrow` or `Ctrl + Right Arrow` inside any text field to hear each character spoken aloud (including capital letters and punctuation).
+\* Easy voice selection, speech rate slider, instant speech toggle (`Ctrl + M`), and speech interrupt (`ESC`).
+\* \*\*Low-Vision Visual Accessibility:\*\*
+
+\* \*\*4 High-Contrast Color Themes\*\* toggled on the fly with `Ctrl + B`: Standard Light (Black on White), Dark/Night (White on Black), Yellow on Black, Green on Black.
+\* \*\*Scalable Font Sizes\*\* (`11pt`, `14pt`, `17pt`, `20pt`) adjusted via `Ctrl + +` and `Ctrl + -`, with automatic window scaling and focus-following auto-scroll.
+\* \*\*OmniRig CAT Radio Control:\*\*
+
+\* Automatic reading of \*\*Frequency\*\* and \*\*Mode\*\* directly from your transceiver via \*\*OmniRig\*\* (`Rig 1` or `Rig 2`) when starting a new QSO or pressing `F6`.
+\* \*\*Automatic QRZ.com Lookup:\*\*
+
+\* Enter a callsign and press `F5` to automatically fetch and hear the operator's \*\*Name\*\* and \*\*QTH\*\* via the QRZ.com XML API.
+\* \*\*Real-Time Duplicate Check \\\& Quick Callsign Check (`F3`):\*\*
+
+\* Automatic spoken alert indicating whether a callsign is new or previously worked (announcing total QSOs, date, frequency, and mode of the last contact).
+\* \*\*Full Microsoft Access (`.mdb`) Log Management:\*\*
+
+\* Create a new empty `.mdb` log (`Ctrl + N`) or open an existing database (`Ctrl + O`) with \*\*automatic timestamped backups\*\* in the `Backup\\\\\\\\\\\\\\\_Log` folder.
+\* Search by callsign, QTH, or notes/awards (`F1`), edit, and delete QSOs.
+\* \*\*Import \\\& Export for Awards and Contests:\*\*
+
+\* Export to \*\*ADIF 3.1.4 (`.adi`)\*\* and \*\*Cabrillo 3.0 (`.cbr`)\*\*, with optional filtering by award name or keywords in the notes field.
+\* Import from \*\*ADIF (`.adi`)\*\* files or merge from another \*\*Access (`.mdb`)\*\* database with automatic duplicate skipping.
+
+
+
+### ⌨️ Keyboard Shortcuts
+
+|Key / Shortcut|Action|
+|-|-|
+|\*\*`F1`\*\*|Switch to \*Search \\\& Edit\* tab|
+|\*\*`F2`\*\*|Switch to \*New QSO\* tab (updates GMT time \\\& reads CAT radio)|
+|\*\*`F3`\*\*|Open \*Quick Callsign Check\* dialog|
+|\*\*`F4`\*\*|Switch to \*Settings\* tab (Language, Voice, CAT, High Contrast, QRZ)|
+|\*\*`F5`\*\*|Lookup current callsign Name and QTH on \*QRZ.com\*|
+|\*\*`F6`\*\*|Read Frequency and Mode from radio via \*OmniRig\*|
+|\*\*`Ctrl + S`\*\*|Save current QSO (or save changes in the Edit window)|
+|\*\*`Ctrl + T`\*\*|Refresh current GMT date/time and re-read CAT|
+|\*\*`Ctrl + O`\*\*|Open an Access database file (`.mdb` / `.accdb`)|
+|\*\*`Ctrl + N`\*\*|Create a new empty Access database (`.mdb`)|
+|\*\*`Ctrl + I` / `Ctrl + E`\*\*|Switch to \*Import \\\& Export\* tab|
+|\*\*`Ctrl + M`\*\*|Enable / Disable built-in speech synthesis|
+|\*\*`Ctrl + B`\*\*|Cycle through high-contrast color themes|
+|\*\*`Ctrl + +` / `Ctrl + -`\*\*|Increase / Decrease font size|
+|\*\*`Ctrl + ←` / `Ctrl + →`\*\*|Move cursor by one character and speak it aloud|
+|\*\*`ESC`\*\*|Stop speech immediately (or close active dialog windows)|
+
+
+
+### 🛠️ Requirements \\\& Installation (from Python source)
+
+1. \*\*Operating System:\*\* Windows 10 / 11.
+2. \*\*Database Driver:\*\* \[Microsoft Access Database Engine](https://www.microsoft.com/en-us/download/details.aspx?id=54920) (make sure the 32-bit or 64-bit architecture matches your installed Python interpreter).
+3. \*\*CAT Control (optional):\*\* \[OmniRig](http://www.dxatlas.com/omnirig/) installed and configured.
+
+
+
+### 📄 License / Licenza
+
+Distributed under the \*\*MIT License\*\*. 73 de \*\*VocalLog MDB\*\*!
+
