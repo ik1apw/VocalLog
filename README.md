@@ -12,7 +12,7 @@
 <a name="italiano"></a>
 ## 🇮🇹 Italiano
 
-**VocalLog Contest VHF/UHF/SHF**  e **VocalLog Contest VHF/UHF/SHF** sono software di logging per contest radioamatoriali in gamma VHF, UHF e Microonde (da 50 MHz fino a 24 GHz) e HF, progettati da zero per essere **completamente accessibili** a radioamatori non vedenti e ipovedenti tramite sintesi vocale nativa integrata e ingrandimento adattivo.
+**VocalLog Contest VHF/UHF/SHF**  e **VocalLog Contest HF** sono software di logging per contest radioamatoriali in gamma VHF, UHF e Microonde (da 50 MHz fino a 24 GHz) e HF, progettati da zero per essere **completamente accessibili** a radioamatori non vedenti e ipovedenti tramite sintesi vocale nativa integrata e ingrandimento adattivo.
 
 ### ✨ Caratteristiche Principali
 
@@ -62,7 +62,7 @@
 <a name="english"></a>
 ## 🇬🇧 English
 
-**VocalLog Contest VHF/UHF/SHF** and **VocalLog Contest VHF/UHF/SHF** are amateur radio contest logging application for VHF, UHF, and Microwave bands (from 50 MHz up to 24 GHz) and HF, built from the ground up to be **fully accessible** to blind and visually impaired operators via built-in native speech synthesis and adaptive visual scaling.
+**VocalLog Contest VHF/UHF/SHF** and **VocalLog Contest HF** are amateur radio contest logging application for VHF, UHF, and Microwave bands (from 50 MHz up to 24 GHz) and HF, built from the ground up to be **fully accessible** to blind and visually impaired operators via built-in native speech synthesis and adaptive visual scaling.
 
 ### ✨ Key Features
 
