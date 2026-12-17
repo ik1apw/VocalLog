@@ -1,153 +1,113 @@
-# VocalLog_CAT @IK1APW
+# VocalLog Contest VHF/UHF/SHF
 
-**Log di Stazione Radioamatoriale Accessibile (con Sintesi Vocale, Controllo CAT OmniRig e Alto Contrasto)**  
-*Accessible Ham Radio Station Log (with Built-in Speech Synthesis, OmniRig CAT Control \& High Contrast)*
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-blue)
+![Python](https://img.shields.io/badge/Python-3.9%2B-green)
+![License](https://img.shields.io/badge/License-MIT-orange)
+![Accessibility](https://img.shields.io/badge/Accessibility-Screen%20Reader%20%26%20TTS%20Ready-brightgreen)
 
+[🇮🇹 Italiano](#italiano) | [🇬🇧 English](#english)
 
+---
 
-
-
+<a name="italiano"></a>
 ## 🇮🇹 Italiano
 
-**VocalLog MDB** è un log di stazione radioamatoriale progettato specificamente per garantire la massima accessibilità agli operatori non vedenti e ipovedenti, mantenendo la piena compatibilità con il formato database Microsoft Access (`.mdb`).
+**VocalLog Contest VHF/UHF/SHF** è un software di logging per contest radioamatoriali in gamma VHF, UHF e Microonde (da 50 MHz fino a 24 GHz), progettato da zero per essere **completamente accessibile** a radioamatori non vedenti e ipovedenti tramite sintesi vocale nativa integrata e ingrandimento adattivo.
 
 ### ✨ Caratteristiche Principali
 
-* **Interfaccia Bilingue (Italiano / Inglese):** Cambio lingua immediato dalla scheda Impostazioni (`F4`) con selezione automatica della voce di sintesi corrispondente.
-* **Sintesi Vocale Integrata (Windows SAPI):**
+* **Sintesi Vocale Integrata Nativa (Zero Configurazione):**
+  * **Windows:** Utilizza direttamente il motore **SAPI5** con selezione della voce installata, regolazione della velocità di lettura e supporto al tracciamento del focus per ingranditori di schermo (Windows Magnifier, ZoomText).
+  * **macOS:** Utilizza nativamente il comando di sistema **`say`** con riconoscimento automatico delle voci italiane e inglesi installate.
+  * **Spelling e Navigazione Carattere per Carattere:** Annuncia i nominativi e i locatori lettera per lettera; consente l'ispezione dei singoli caratteri nei campi di testo tramite `Ctrl + Freccia Sinistra/Destra`.
+* **Interfaccia Adattiva per Ipovedenti:**
+  * 3 livelli di ridimensionamento caratteri: **Normale (100%)**, **Grande (130%)** ed **Extra Grande (160%)** con scorrimento automatico (`auto-scroll`) sul campo attivo.
+  * 3 temi visivi: **Chiaro (Standard)**, **Scuro (Dark Mode)** e **Alto Contrasto (Giallo su Nero puro)**.
+* **Controllo Radio CAT via OmniRig (Windows) & Offset Transverter:**
+  * Lettura automatica in tempo reale di frequenza, banda VHF/UHF/SHF e modo operativo (`SSB`, `CW`, `FM`, `FT8`, `AM`) da **OmniRig** (`Rig 1` o `Rig 2`).
+  * Supporto **Offset Transverter (`+MHz`)** configurabile (es. `+116` MHz per 144 MHz su base 28 MHz, oppure `+10340` MHz per i 10 GHz).
+* **Logica Contest VHF/UHF/SHF & Standard REG1TEST (.edi):**
+  * Calcolo automatico della distanza ortodromica (**QRB in km**) tra il proprio locatore Maidenhead a 6 caratteri e quello del corrispondente secondo i regolamenti **IARU Region 1 / ARI**.
+  * Numerazione progressiva automatica per singola banda (`001`, `002`, ...) e controllo istantaneo dei duplicati su banda.
+  * **Esportazione REG1TEST (`.edi`)** pronta per l'invio alle classifiche ufficiali VHF+ e **Import/Export ADIF (`.adi`)**.
+  * Backup automatico del database SQLite (`.db`) ad ogni apertura.
+* **Ricerca Online su QRZ.com:**
+  * Premendo `F5` dopo aver digitato un nominativo, il programma recupera automaticamente **Nome** e **Locatore (WWL)** tramite XML API di QRZ.com e li annuncia vocalmente.
+* **Interfaccia Bilingue (IT / EN):**
+  * Cambio istantaneo tra Italiano e Inglese dalla scheda impostazioni con aggiornamento automatico della voce di sintesi.
 
-  * Lettura vocale completa di schede, pulsanti, campi, messaggi di stato e risultati di ricerca.
-  * **Navigazione carattere per carattere:** Premi `Ctrl + Freccia Sinistra` o `Ctrl + Freccia Destra` all'interno di qualsiasi casella di testo per ascoltare ogni singolo carattere (con indicazione di lettere maiuscole e simboli).
-  * Regolazione rapida della voce, della velocità di lettura e attivazione/disattivazione immediata (`Ctrl + M`) o arresto lettura (`ESC`).
-* **Accessibilità Visiva per Ipovisione:**
+### ⌨️ Scorciatoie da Tastiera Principali
 
-  * **4 Temi ad Alto Contrasto** selezionabili al volo con `Ctrl + B`: Chiaro Standard (Nero su Bianco), Scuro/Notturno (Bianco su Nero), Giallo su Nero, Verde su Nero.
-  * **Dimensione Caratteri Scalabile** (`11pt`, `14pt`, `17pt`, `20pt`) modificabile con `Ctrl + +` e `Ctrl + -`, con ridimensionamento automatico della finestra e scorrimento automatico (`auto-scroll`) sul campo attivo.
-* **Controllo Radio CAT (OmniRig):**
+*(Su macOS utilizzare `Cmd` al posto di `Ctrl`)*
 
-  * Lettura automatica di **Frequenza** e **Modo** direttamente dal ricetrasmettitore tramite **OmniRig** (`Rig 1` o `Rig 2`) all'apertura di un nuovo QSO o premendo `F6`.
-* **Ricerca Automatica su QRZ.com:**
-
-  * Inserisci il nominativo e premi `F5` per scaricare e ascoltare automaticamente **Nome** e **QTH** dell'operatore tramite le API XML di QRZ.com.
-* **Controllo Duplicati in Tempo Reale \& Controllo Rapido (`F3`):**
-
-  * Avviso vocale automatico se il nominativo è nuovo oppure se è già stato collegato in passato (con numero di QSO, data, frequenza e modo dell'ultimo contatto).
-* **Gestione Completa Database Access (`.mdb`):**
-
-  * Creazione di un nuovo database `.mdb` vuoto (`Ctrl + N`) o apertura di un log esistente (`Ctrl + O`) con **backup automatico** ad ogni apertura nella cartella `Backup\\\\\\\\\\\\\\\_Log`.
-  * Ricerca per nominativo, QTH o note/diploma (`F1`), modifica ed eliminazione dei QSO.
-* **Importazione ed Esportazione (Diplomi e Contest):**
-
-  * Esportazione in **ADIF 3.1.4 (`.adi`)** e **Cabrillo 3.0 (`.cbr`)**, con possibilità di filtrare i collegamenti per diploma o parole chiave nelle note.
-  * Importazione da file **ADIF (`.adi`)** o unione da un altro database **Access (`.mdb`)** con controllo anti-duplicati.
-
-
-
-### ⌨️ Scorciatoie da Tastiera
-
-|Tasto / Combinazione|Funzione|
-|-|-|
-|**`F1`**|Vai alla scheda *Cerca e Modifica*|
-|**`F2`**|Vai alla scheda *Nuovo QSO* (aggiorna ora GMT e legge radio CAT)|
-|**`F3`**|Apre il *Controllo Rapido Nominativo*|
-|**`F4`**|Vai alla scheda *Impostazioni* (Lingua, Voce, CAT, Alto Contrasto, QRZ)|
-|**`F5`**|Cerca Nome e QTH del nominativo corrente su *QRZ.com*|
-|**`F6`**|Legge Frequenza e Modo dalla radio tramite *OmniRig*|
-|**`Ctrl + S`**|Salva il QSO corrente (o salva le modifiche nella finestra di editing)|
-|**`Ctrl + T`**|Aggiorna data e ora GMT attuali e rilegge il CAT|
-|**`Ctrl + O`**|Apri un file database Access (`.mdb` / `.accdb`)|
-|**`Ctrl + N`**|Crea un nuovo database Access (`.mdb`) vuoto|
-|**`Ctrl + I` / `Ctrl + E`**|Vai alla scheda *Importa ed Esporta*|
-|**`Ctrl + M`**|Attiva / Disattiva la sintesi vocale|
-|**`Ctrl + B`**|Cambia ciclicamente il tema ad alto contrasto|
-|**`Ctrl + +` / `Ctrl + -`**|Aumenta / Riduci la dimensione dei caratteri|
-|**`Ctrl + ←` / `Ctrl + →`**|Sposta il cursore di un carattere pronunciandolo vocalmente|
-|**`ESC`**|Interrompe immediatamente la lettura vocale (o chiude le finestre di dialogo)|
+| Tasto / Combinazione | Funzione |
+| :--- | :--- |
+| **`F1`** | Vai alla scheda **Log & Modifica** (Ricerca, Modifica con `Invio`, Elimina con `Canc`) |
+| **`F2`** | Vai alla scheda **Nuovo QSO** e posiziona il cursore sul Nominativo |
+| **`F3`** | **Controllo Rapido Duplicati** su banda corrente |
+| **`F4`** | Vai alla scheda **Lingua, Voce, Tema, QRZ & CAT** |
+| **`F5`** | Cerca Nominativo su **QRZ.com** (compila Nome e Locatore) |
+| **`F6`** | Leggi vocalmente frequenza, banda e modo attuali dalla radio (**CAT OmniRig**) |
+| **`Ctrl + S`** | Salva il QSO corrente (oppure salva le modifiche nella finestra di editing) |
+| **`Ctrl + T`** | Aggiorna data e ora **GMT / UTC** attuali |
+| **`Ctrl + N`** | Crea un nuovo database contest vuoto (`.db`) |
+| **`Ctrl + O`** | Apri un database contest esistente (`.db`) |
+| **`Ctrl + E`** | Esporta il log della banda selezionata in formato **REG1TEST (`.edi`)** |
+| **`Ctrl + I`** | Importa collegamenti da file **ADIF (`.adi`)** |
+| **`Ctrl + M`** | Attiva / Disattiva la sintesi vocale integrata |
+| **`Esc`** | Interrompi immediatamente la lettura vocale in corso |
+| **`Ctrl + Freccia Sx/Dx`** | Ascolta il singolo carattere precedente o successivo nel campo di testo |
 
 
-
-
-
-### 🛠️ Requisiti e Installazione (da sorgente Python)
-
-1. **Sistema Operativo:** Windows 10 / 11.
-2. **Driver Database:** [Microsoft Access Database Engine](https://www.microsoft.com/en-us/download/details.aspx?id=54920) (assicurarsi che l'architettura 32-bit o 64-bit coincida con quella di Python installato).
-3. **Controllo CAT (opzionale):** [OmniRig](http://www.dxatlas.com/omnirig/) installato e configurato.
-
-
-
-
-
+<a name="english"></a>
 ## 🇬🇧 English
 
-\*\*VocalLog MDB\*\* is an accessible ham radio station logging software specifically designed for blind and visually impaired amateur radio operators, maintaining full native compatibility with Microsoft Access (`.mdb`) log databases.
-
-
+**VocalLog Contest VHF/UHF/SHF** is an amateur radio contest logging application for VHF, UHF, and Microwave bands (from 50 MHz up to 24 GHz), built from the ground up to be **fully accessible** to blind and visually impaired operators via built-in native speech synthesis and adaptive visual scaling.
 
 ### ✨ Key Features
 
-\* \*\*Bilingual Interface (English / Italian):\*\* Instant language switching from the Settings tab (`F4`) with automatic matching of the Windows SAPI speech voice.
-\* \*\*Built-in Speech Synthesis (Windows SAPI):\*\*
+* **Built-in Native Speech Synthesis (Zero Configuration):**
+  * **Windows:** Uses native **SAPI5** speech engine with voice selection, speech rate adjustment, and Windows focus event notifications for screen magnifiers (Windows Magnifier, ZoomText).
+  * **macOS:** Natively leverages the macOS **`say`** command with automatic detection of installed English and Italian voices.
+  * **Phonetic Spelling & Character Navigation:** Spells out callsigns and Maidenhead locators character by character; inspect individual characters inside any input field using `Ctrl + Left/Right Arrow`.
+* **Adaptive Interface for Low Vision:**
+  * 3 font scaling levels: **Normal (100%)**, **Large (130%)**, and **Extra Large (160%)** with automatic focus scrolling.
+  * 3 color themes: **Light (Standard)**, **Dark Mode**, and **High Contrast (Yellow on Pure Black)**.
+* **OmniRig CAT Radio Control (Windows) & Transverter Offset:**
+  * Real-time automatic polling of frequency, VHF/UHF/SHF band, and operating mode (`SSB`, `CW`, `FM`, `FT8`, `AM`) via **OmniRig** (`Rig 1` or `Rig 2`).
+  * Configurable **Transverter Offset (`+MHz`)** (e.g. `+116` MHz for 144 MHz on a 28 MHz IF, or `+10340` MHz for 10 GHz).
+* **VHF/UHF/SHF Contest Logic & REG1TEST (.edi) Standard:**
+  * Automatic great-circle distance calculation (**QRB in km**) between your 6-character Maidenhead grid square and the worked station according to **IARU Region 1** rules.
+  * Automatic per-band serial numbering (`001`, `002`, ...) and instant per-band duplicate checking.
+  * **REG1TEST (`.edi`) Export** ready for official VHF+ contest log submission, plus **ADIF (`.adi`) Import/Export**.
+  * Automatic SQLite database (`.db`) backup every time a log is opened.
+* **QRZ.com Online Lookup:**
+  * Press `F5` after entering a callsign to automatically fetch **Name** and **Grid Locator (WWL)** from QRZ.com XML API and hear the result spoken aloud.
+* **Bilingual UI (English / Italian):**
+  * Switch seamlessly between English and Italian in the Settings tab with automatic speech voice matching.
 
-\* Full spoken feedback for tabs, buttons, input fields, status messages, and search results.
-\* \*\*Character-by-character navigation:\*\* Press `Ctrl + Left Arrow` or `Ctrl + Right Arrow` inside any text field to hear each character spoken aloud (including capital letters and punctuation).
-\* Easy voice selection, speech rate slider, instant speech toggle (`Ctrl + M`), and speech interrupt (`ESC`).
-\* \*\*Low-Vision Visual Accessibility:\*\*
+### ⌨️ Main Keyboard Shortcuts
 
-\* \*\*4 High-Contrast Color Themes\*\* toggled on the fly with `Ctrl + B`: Standard Light (Black on White), Dark/Night (White on Black), Yellow on Black, Green on Black.
-\* \*\*Scalable Font Sizes\*\* (`11pt`, `14pt`, `17pt`, `20pt`) adjusted via `Ctrl + +` and `Ctrl + -`, with automatic window scaling and focus-following auto-scroll.
-\* \*\*OmniRig CAT Radio Control:\*\*
+*(On macOS use `Cmd` instead of `Ctrl`)*
 
-\* Automatic reading of \*\*Frequency\*\* and \*\*Mode\*\* directly from your transceiver via \*\*OmniRig\*\* (`Rig 1` or `Rig 2`) when starting a new QSO or pressing `F6`.
-\* \*\*Automatic QRZ.com Lookup:\*\*
-
-\* Enter a callsign and press `F5` to automatically fetch and hear the operator's \*\*Name\*\* and \*\*QTH\*\* via the QRZ.com XML API.
-\* \*\*Real-Time Duplicate Check \\\& Quick Callsign Check (`F3`):\*\*
-
-\* Automatic spoken alert indicating whether a callsign is new or previously worked (announcing total QSOs, date, frequency, and mode of the last contact).
-\* \*\*Full Microsoft Access (`.mdb`) Log Management:\*\*
-
-\* Create a new empty `.mdb` log (`Ctrl + N`) or open an existing database (`Ctrl + O`) with \*\*automatic timestamped backups\*\* in the `Backup\\\\\\\\\\\\\\\_Log` folder.
-\* Search by callsign, QTH, or notes/awards (`F1`), edit, and delete QSOs.
-\* \*\*Import \\\& Export for Awards and Contests:\*\*
-
-\* Export to \*\*ADIF 3.1.4 (`.adi`)\*\* and \*\*Cabrillo 3.0 (`.cbr`)\*\*, with optional filtering by award name or keywords in the notes field.
-\* Import from \*\*ADIF (`.adi`)\*\* files or merge from another \*\*Access (`.mdb`)\*\* database with automatic duplicate skipping.
-
-
-
-### ⌨️ Keyboard Shortcuts
-
-|Key / Shortcut|Action|
-|-|-|
-|\*\*`F1`\*\*|Switch to \*Search \\\& Edit\* tab|
-|\*\*`F2`\*\*|Switch to \*New QSO\* tab (updates GMT time \\\& reads CAT radio)|
-|\*\*`F3`\*\*|Open \*Quick Callsign Check\* dialog|
-|\*\*`F4`\*\*|Switch to \*Settings\* tab (Language, Voice, CAT, High Contrast, QRZ)|
-|\*\*`F5`\*\*|Lookup current callsign Name and QTH on \*QRZ.com\*|
-|\*\*`F6`\*\*|Read Frequency and Mode from radio via \*OmniRig\*|
-|\*\*`Ctrl + S`\*\*|Save current QSO (or save changes in the Edit window)|
-|\*\*`Ctrl + T`\*\*|Refresh current GMT date/time and re-read CAT|
-|\*\*`Ctrl + O`\*\*|Open an Access database file (`.mdb` / `.accdb`)|
-|\*\*`Ctrl + N`\*\*|Create a new empty Access database (`.mdb`)|
-|\*\*`Ctrl + I` / `Ctrl + E`\*\*|Switch to \*Import \\\& Export\* tab|
-|\*\*`Ctrl + M`\*\*|Enable / Disable built-in speech synthesis|
-|\*\*`Ctrl + B`\*\*|Cycle through high-contrast color themes|
-|\*\*`Ctrl + +` / `Ctrl + -`\*\*|Increase / Decrease font size|
-|\*\*`Ctrl + ←` / `Ctrl + →`\*\*|Move cursor by one character and speak it aloud|
-|\*\*`ESC`\*\*|Stop speech immediately (or close active dialog windows)|
+| Key / Shortcut | Action |
+| :--- | :--- |
+| **`F1`** | Switch to **Log & Edit** tab (Search, Edit with `Enter`, Delete with `Del`) |
+| **`F2`** | Switch to **New QSO** tab and focus the Callsign field |
+| **`F3`** | **Quick Duplicate Check** on the active band |
+| **`F4`** | Switch to **Language, Voice, Theme, QRZ & CAT** settings tab |
+| **`F5`** | Lookup Callsign on **QRZ.com** (auto-fills Name & Locator) |
+| **`F6`** | Speak current radio frequency, band, and mode (**OmniRig CAT**) |
+| **`Ctrl + S`** | Save current QSO (or save edits in the Edit QSO dialog) |
+| **`Ctrl + T`** | Refresh current **GMT / UTC** date and time |
+| **`Ctrl + N`** | Create a new empty contest database (`.db`) |
+| **`Ctrl + O`** | Open an existing contest database (`.db`) |
+| **`Ctrl + E`** | Export selected band log to **REG1TEST (`.edi`)** |
+| **`Ctrl + I`** | Import QSOs from an **ADIF (`.adi`)** file |
+| **`Ctrl + M`** | Toggle built-in speech synthesis On / Off |
+| **`Esc`** | Stop speech immediately |
+| **`Ctrl + Left/Right Arrow`** | Read previous/next single character in the focused text box |
 
 
 
-### 🛠️ Requirements \\\& Installation (from Python source)
-
-1. \*\*Operating System:\*\* Windows 10 / 11.
-2. \*\*Database Driver:\*\* \[Microsoft Access Database Engine](https://www.microsoft.com/en-us/download/details.aspx?id=54920) (make sure the 32-bit or 64-bit architecture matches your installed Python interpreter).
-3. \*\*CAT Control (optional):\*\* \[OmniRig](http://www.dxatlas.com/omnirig/) installed and configured.
-
-
-
-### 📄 License / Licenza
-
-Distributed under the \*\*MIT License\*\*. 73 de \*\*VocalLog MDB\*\*!
-
+**73 & Good DX in VHF/UHF/SHF Contests!**
